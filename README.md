@@ -29,6 +29,8 @@ safetensors, numpy only). Upstream: https://github.com/LynnReal-AI/LynnReal
 Fixed by the checkpoint: 3 steps, sigma [1, 6/7, 0.6, 0], window 2, 960x544 canvas, frame spans 124/158/243/260.
 Start ComfyUI with `--reserve-vram 9.0` (the K/V history lives on the GPU unless `kv_cache = cpu`).
 
+![The eight LynnReal-Hand nodes](docs/images/nodes_lynnreal_hand.png)
+
 ## Example workflows
 
 `example_workflows/` (drag the `.json` into ComfyUI; the `_api.json` files are the same graphs in API format):
@@ -41,6 +43,12 @@ folder as `lynnreal_hand_ex01_image.png`, `lynnreal_hand_ex01_hand.mp4` and `lyn
 (not included here). They are `examples/01/image.png`, `examples/01/hand.mp4` and `examples/01/camera.npz` of
 https://github.com/LynnReal-AI/LynnReal; copy them under the names above. The caption in the workflows is the prompt of
 that example.
+
+![lynnreal_hand_fast_full.json](docs/images/workflow_lynnreal_hand_fast_full.png)
+
+`lynnreal_hand_fast_full.json`. In this capture the first frame and the hand video were replaced with our own (a
+character in profile and a hand video made with `h3_hand_video_from_first_frame.json`); the caption and camera are
+still those of example 01.
 
 - `h3_hand_video_from_first_frame.json`: makes a hand video for your own first frame with MiniMax H3 (core nodes only,
   see below).
@@ -62,6 +70,10 @@ starts from the same hand positions. One way to get such a hand video without a 
    (sol-attn, tau 1.3). Bypass them if your GPU does not support them; the result is close, about 1.6 times slower.
 3. Use the result as the hand video of `lynnreal_hand_fast_full.json`, with your first frame, your own caption and
    `LynnRealHandCamera` set to `static`.
+
+![h3_hand_video_from_first_frame.json](docs/images/workflow_h3_hand_video.png)
+
+`h3_hand_video_from_first_frame.json`.
 
 Models for step 2 (in addition to the text encoder and video VAE above):
 
@@ -112,3 +124,5 @@ any model weights, converted weights or example assets; download them from their
 | `model.py` | `LynnRealHandModel` (H3 image-style stack, AdaLN tables, (t, r) time MLP mix) and the ModelPatcher loader |
 | `aux_models.py` | taeh3 hand encoder (ComfyUI's TAEHV) and the Ultra-Fast-VAE decoder port |
 | `nodes.py` | 8 nodes |
+| `example_workflows/` | the three workflows above, UI and API format |
+| `docs/images/` | screenshots used in this README (the character in the workflow capture is our own image, not from the official examples) |
