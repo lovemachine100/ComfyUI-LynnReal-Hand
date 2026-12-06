@@ -1,0 +1,9 @@
+{
+ "1": {
+  "class_type": "LynnRealHandConvertWeights",
+  "inputs": {
+   "shard_dir": "",
+   "output_name": "lynnreal_hand_fast_bf16.safetensors"
+  }
+ }
+}

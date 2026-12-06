@@ -1,0 +1,42 @@
+{
+ "last_node_id": 1,
+ "last_link_id": 0,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LynnRealHandConvertWeights",
+   "pos": [
+    100,
+    100
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model_name",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "LynnReal-Hand Convert Weights (run once)",
+   "properties": {
+    "Node name for S&R": "LynnRealHandConvertWeights"
+   },
+   "widgets_values": [
+    "",
+    "lynnreal_hand_fast_bf16.safetensors"
+   ]
+  }
+ ],
+ "links": [],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

@@ -10,10 +10,20 @@ safetensors, numpy only). Upstream: https://github.com/LynnReal-AI/LynnReal
 ## Install
 
 1. `git clone https://github.com/lovemachine100/ComfyUI-LynnReal-Hand` into `ComfyUI/custom_nodes/` and restart ComfyUI.
-2. Download `LynnReal-Hand-Fast-preview` (Hugging Face, user `shaohao011`) with its folder layout
+2. Download `LynnReal-Hand-Fast-preview` (Hugging Face, user `shaohao011`, about 41 GB) with its folder layout
    (`transformer/`, `hand_encoder/`, `decoder/`) to `ComfyUI/models/lynnreal_hand/LynnReal-Hand-Fast-preview/`.
-   Another location works if you add `lynnreal_hand: <path>` to `extra_model_paths.yaml`.
-3. Add a **LynnReal-Hand Convert Weights (run once)** node and queue it. It writes
+   Another location works if you add `lynnreal_hand: <path>` to `extra_model_paths.yaml`. For example, from the
+   `ComfyUI_windows_portable` folder:
+
+   ```
+   python_embeded\python.exe -m pip install -U huggingface_hub
+   python_embeded\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('shaohao011/LynnReal-Hand-Fast-preview', allow_patterns=['transformer/*', 'hand_encoder/*', 'decoder/*'], local_dir=r'ComfyUI\models\lynnreal_hand\LynnReal-Hand-Fast-preview')"
+   ```
+
+   or, with the Hugging Face CLI: `hf download shaohao011/LynnReal-Hand-Fast-preview --include "transformer/*"
+   "hand_encoder/*" "decoder/*" --local-dir ComfyUI/models/lynnreal_hand/LynnReal-Hand-Fast-preview`.
+3. Open `example_workflows/lynnreal_hand_convert_weights.json` (a single **LynnReal-Hand Convert Weights (run once)**
+   node) and queue it. It writes
    `models/diffusion_models/lynnreal_hand_fast_bf16.safetensors` (file operation, no GPU, progress bar; skipped if the
    file already exists). Afterwards `transformer/` can be deleted. Press `R` so the loader list shows the new file.
 4. Also needed (separate downloads): text encoder `qwen3vl_32b_minimax_h3_nvfp4_awq` (CLIPLoader type `minimax`) and VAE
@@ -124,5 +134,5 @@ any model weights, converted weights or example assets; download them from their
 | `model.py` | `LynnRealHandModel` (H3 image-style stack, AdaLN tables, (t, r) time MLP mix) and the ModelPatcher loader |
 | `aux_models.py` | taeh3 hand encoder (ComfyUI's TAEHV) and the Ultra-Fast-VAE decoder port |
 | `nodes.py` | 8 nodes |
-| `example_workflows/` | the three workflows above, UI and API format |
+| `example_workflows/` | the workflows above (weight conversion, LynnReal-Hand 1 chunk / full, hand video), UI and API format |
 | `docs/images/` | screenshots used in this README (the character in the workflow capture is our own image, not from the official examples) |
