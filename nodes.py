@@ -55,6 +55,16 @@ def _resolve_weights_dir(node, weights_dir, marker):
                      f"download it to ComfyUI/models/{FOLDER}/<name>/")
 
 
+def _converted_out_dir():
+    """Where the convert node writes: the first registered `diffusion_models` root that is really named
+    `diffusion_models` (ComfyUI registers the legacy `models/unet` first), else the first root."""
+    roots = folder_paths.get_folder_paths("diffusion_models")
+    for r in roots:
+        if os.path.basename(os.path.normpath(r)).lower() == "diffusion_models":
+            return r
+    return roots[0]
+
+
 # ------------------------------------------------------------------------------------------------ loaders
 class LynnRealHandLoader(io.ComfyNode):
     @classmethod
@@ -129,7 +139,7 @@ class LynnRealHandConvertWeights(io.ComfyNode):
         name = os.path.basename(output_name.strip()) or DEFAULT_CONVERTED_NAME
         if not name.endswith(".safetensors"):
             name += ".safetensors"
-        out_dir = folder_paths.get_folder_paths("diffusion_models")[0]
+        out_dir = _converted_out_dir()
         out = os.path.join(out_dir, name)
         existing = folder_paths.get_full_path("diffusion_models", name)     # any registered diffusion_models root
         if existing is not None:
