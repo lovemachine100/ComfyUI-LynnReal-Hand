@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-lynnreal-hand"
+description = "LynnReal-Hand Fast-preview (hand-motion + camera controlled, first-frame anchored video) as ComfyUI nodes, built on ComfyUI's MiniMax-H3 blocks."
+version = "0.1.0"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/lovemachine100/ComfyUI-LynnReal-Hand"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "ComfyUI-LynnReal-Hand"
+Icon = ""
