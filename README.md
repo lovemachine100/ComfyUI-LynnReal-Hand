@@ -57,7 +57,9 @@ starts from the same hand positions. One way to get such a hand video without a 
 2. Put it in the ComfyUI `input` folder as `lynnreal_hand_my_hand_first_frame.png` and run
    `h3_hand_video_from_first_frame.json`. MiniMax H3 animates the coloured hands from that frame; the motion is
    described in the prompt of the `MiniMax H3 Image to Video` node (960x544, 124 frames, 6 steps with the Pika H3 Flex
-   LoRA, `lcm` and the 6-step sigmas of the official Pika H3 Flex template).
+   LoRA, `lcm` and the 6-step sigmas of the official Pika H3 Flex template). It also uses three core speed-up nodes:
+   `MiniMax H3 Sigma Shift` (12 / 3), `Model Attention Backend` (comfy kitchen attention) and `Model Sparse Attention`
+   (sol-attn, tau 1.3). Bypass them if your GPU does not support them; the result is close, about 1.6 times slower.
 3. Use the result as the hand video of `lynnreal_hand_fast_full.json`, with your first frame, your own caption and
    `LynnRealHandCamera` set to `static`.
 
@@ -79,7 +81,7 @@ ComfyUI 0.46.4, PyTorch 2.11.0+cu130, Python 3.12 (Windows portable), RTX 4090 2
 |---|---|---|
 | `lynnreal_hand_fast_1chunk` (17 frames, `kv_cache = gpu`, first run incl. loading the 40.4GB BF16 file) | 381 s | 18.5 GB |
 | `lynnreal_hand_fast_full` (124 frames, `kv_cache = cpu`, model already loaded) | 142 s | 18.4 GB |
-| `h3_hand_video_from_first_frame` (960x544, 124 frames, 6 steps, models already loaded) | 60 s | not measured |
+| `h3_hand_video_from_first_frame` (960x544, 124 frames, 6 steps, speed-up nodes on, models already loaded) | 33 s | not measured |
 
 Outputs are not bit-identical across ComfyUI versions; small differences grow chunk by chunk because each chunk is
 generated from the previous ones.

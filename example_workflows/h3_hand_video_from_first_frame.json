@@ -1,8 +1,8 @@
 {
- "id": "5d750e1d-dc70-4479-8d2e-d640f5a82332",
+ "id": "6c650cec-73ff-48f5-8f95-7b88c44d767e",
  "revision": 0,
- "last_node_id": 15,
- "last_link_id": 16,
+ "last_node_id": 18,
+ "last_link_id": 19,
  "nodes": [
   {
    "id": 1,
@@ -104,7 +104,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      6
+      17
      ]
     }
    ],
@@ -232,7 +232,7 @@
    "id": 5,
    "type": "LoadImage",
    "pos": [
-    454,
+    931.9,
     86
    ],
    "size": [
@@ -293,7 +293,7 @@
    "id": 6,
    "type": "ImageScale",
    "pos": [
-    454,
+    931.9,
     464
    ],
    "size": [
@@ -373,7 +373,7 @@
    "id": 7,
    "type": "MiniMaxH3ImageToVideo",
    "pos": [
-    454,
+    931.9,
     658
    ],
    "size": [
@@ -381,7 +381,7 @@
     220
    ],
    "flags": {},
-   "order": 9,
+   "order": 10,
    "mode": 0,
    "inputs": [
     {
@@ -482,7 +482,7 @@
    "id": 8,
    "type": "RandomNoise",
    "pos": [
-    980,
+    1457.9,
     86
    ],
    "size": [
@@ -527,7 +527,7 @@
    "id": 9,
    "type": "KSamplerSelect",
    "pos": [
-    980,
+    1457.9,
     232
    ],
    "size": [
@@ -571,7 +571,7 @@
    "id": 10,
    "type": "ManualSigmas",
    "pos": [
-    980,
+    1457.9,
     354
    ],
    "size": [
@@ -616,7 +616,7 @@
    "id": 11,
    "type": "BasicGuider",
    "pos": [
-    980,
+    1457.9,
     476
    ],
    "size": [
@@ -624,7 +624,7 @@
     46
    ],
    "flags": {},
-   "order": 10,
+   "order": 13,
    "mode": 0,
    "inputs": [
     {
@@ -660,7 +660,7 @@
    "id": 12,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    980,
+    1457.9,
     586
    ],
    "size": [
@@ -668,7 +668,7 @@
     106
    ],
    "flags": {},
-   "order": 11,
+   "order": 14,
    "mode": 0,
    "inputs": [
     {
@@ -728,7 +728,7 @@
    "id": 13,
    "type": "VAEDecode",
    "pos": [
-    1406,
+    1883.9,
     86
    ],
    "size": [
@@ -736,7 +736,7 @@
     46
    ],
    "flags": {},
-   "order": 12,
+   "order": 15,
    "mode": 0,
    "inputs": [
     {
@@ -772,7 +772,7 @@
    "id": 14,
    "type": "CreateVideo",
    "pos": [
-    1406,
+    1883.9,
     196
    ],
    "size": [
@@ -780,7 +780,7 @@
     174
    ],
    "flags": {},
-   "order": 13,
+   "order": 16,
    "mode": 0,
    "inputs": [
     {
@@ -873,7 +873,7 @@
    "id": 15,
    "type": "SaveVideo",
    "pos": [
-    1406,
+    1883.9,
     434
    ],
    "size": [
@@ -881,7 +881,7 @@
     106
    ],
    "flags": {},
-   "order": 14,
+   "order": 17,
    "mode": 0,
    "inputs": [
     {
@@ -943,10 +943,250 @@
     "Node name for S&R": "SaveVideo"
    },
    "widgets_values": [
-    "lynnreal_hand/hand_video_pika6",
+    "lynnreal_hand/hand_video_pika6_accel",
     "auto",
     "auto",
     "auto"
+   ]
+  },
+  {
+   "id": 16,
+   "type": "MiniMaxH3SigmaShift",
+   "pos": [
+    454,
+    86
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 17
+    },
+    {
+     "localized_name": "ビデオシフト",
+     "name": "shift_video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "shift_video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "オーディオシフト",
+     "name": "shift_audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "shift_audio"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "モデル",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.4",
+    "Node name for S&R": "MiniMaxH3SigmaShift"
+   },
+   "widgets_values": [
+    12,
+    3
+   ]
+  },
+  {
+   "id": 17,
+   "type": "ModelAttentionBackend",
+   "pos": [
+    454,
+    232
+   ],
+   "size": [
+    309.9,
+    58
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 18
+    },
+    {
+     "localized_name": "attention",
+     "name": "attention",
+     "type": "COMBO",
+     "widget": {
+      "name": "attention"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.4",
+    "Node name for S&R": "ModelAttentionBackend"
+   },
+   "widgets_values": [
+    "comfy kitchen attention"
+   ]
+  },
+  {
+   "id": 18,
+   "type": "BlockSparseAttention",
+   "pos": [
+    454,
+    354
+   ],
+   "size": [
+    351.9,
+    250
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 19
+    },
+    {
+     "localized_name": "selection",
+     "name": "selection",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "selection"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tau",
+     "name": "selection.tau",
+     "type": "FLOAT",
+     "widget": {
+      "name": "selection.tau"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "start_percent",
+     "name": "start_percent",
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "end_percent",
+     "name": "end_percent",
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "dense_blocks",
+     "name": "dense_blocks",
+     "type": "STRING",
+     "widget": {
+      "name": "dense_blocks"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "min_tokens",
+     "name": "min_tokens",
+     "type": "INT",
+     "widget": {
+      "name": "min_tokens"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "extra_tokens",
+     "name": "extra_tokens",
+     "type": "INT",
+     "widget": {
+      "name": "extra_tokens"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sink_conditioning",
+     "name": "sink_conditioning",
+     "type": "COMBO",
+     "widget": {
+      "name": "sink_conditioning"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "verbose",
+     "name": "verbose",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "verbose"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.4",
+    "Node name for S&R": "BlockSparseAttention"
+   },
+   "widgets_values": [
+    "sol-attn",
+    1.3,
+    0.2,
+    1,
+    "",
+    12288,
+    256,
+    "exact_kv_and_rows",
+    false
    ]
   }
  ],
@@ -993,7 +1233,7 @@
   ],
   [
    6,
-   2,
+   18,
    0,
    11,
    0,
@@ -1078,11 +1318,35 @@
    15,
    0,
    "VIDEO"
+  ],
+  [
+   17,
+   2,
+   0,
+   16,
+   0,
+   "MODEL"
+  ],
+  [
+   18,
+   16,
+   0,
+   17,
+   0,
+   "MODEL"
+  ],
+  [
+   19,
+   17,
+   0,
+   18,
+   0,
+   "MODEL"
   ]
  ],
  "groups": [
   {
-   "id": 5,
+   "id": 6,
    "title": "1. Models",
    "bounding": [
     0,
@@ -1094,22 +1358,34 @@
    "flags": {}
   },
   {
-   "id": 6,
-   "title": "2. Hand first frame + motion prompt",
+   "id": 7,
+   "title": "1b. Speed-up (core nodes)",
    "bounding": [
     426,
     0,
-    456,
+    407.9,
+    632
+   ],
+   "color": "#8a8a3f",
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "2. Hand first frame + motion prompt",
+   "bounding": [
+    903.9,
+    0,
+    456.0000000000001,
     906
    ],
    "color": "#8a5a3f",
    "flags": {}
   },
   {
-   "id": 7,
+   "id": 9,
    "title": "3. Sample (6 steps, Pika H3 Flex LoRA)",
    "bounding": [
-    952,
+    1429.9,
     0,
     356,
     720
@@ -1118,10 +1394,10 @@
    "flags": {}
   },
   {
-   "id": 8,
+   "id": 10,
    "title": "4. Decode + save",
    "bounding": [
-    1378,
+    1855.9,
     0,
     364,
     568
@@ -1133,10 +1409,10 @@
  "config": {},
  "extra": {
   "ds": {
-   "scale": 2.1435888100000016,
+   "scale": 0.9,
    "offset": [
-    4.337527481235554,
-    -9.238650007197577
+    416,
+    110
    ]
   }
  },
