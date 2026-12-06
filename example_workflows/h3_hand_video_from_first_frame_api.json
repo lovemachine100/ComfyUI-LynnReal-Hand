@@ -13,7 +13,7 @@
     "1",
     0
    ],
-   "lora_name": "minimax_h3_fl2v_turbo_4step_v1.1_768p_comfyui_bf16.safetensors",
+   "lora_name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
    "strength_model": 1.0
   }
  },
@@ -80,19 +80,13 @@
  "9": {
   "class_type": "KSamplerSelect",
   "inputs": {
-   "sampler_name": "res_multistep"
+   "sampler_name": "lcm"
   }
  },
  "10": {
-  "class_type": "BasicScheduler",
+  "class_type": "ManualSigmas",
   "inputs": {
-   "model": [
-    "2",
-    0
-   ],
-   "scheduler": "simple",
-   "steps": 4,
-   "denoise": 1.0
+   "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
   }
  },
  "11": {
@@ -163,7 +157,7 @@
     "14",
     0
    ],
-   "filename_prefix": "lynnreal_hand/hand_video",
+   "filename_prefix": "lynnreal_hand/hand_video_pika6",
    "format": "auto",
    "codec": "auto"
   }

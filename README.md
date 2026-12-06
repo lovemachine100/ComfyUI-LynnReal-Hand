@@ -56,7 +56,8 @@ starts from the same hand positions. One way to get such a hand video without a 
    check the overlay with your first frame before using it.
 2. Put it in the ComfyUI `input` folder as `lynnreal_hand_my_hand_first_frame.png` and run
    `h3_hand_video_from_first_frame.json`. MiniMax H3 animates the coloured hands from that frame; the motion is
-   described in the prompt of the `MiniMax H3 Image to Video` node (960x544, 124 frames, 4 steps with the turbo LoRA).
+   described in the prompt of the `MiniMax H3 Image to Video` node (960x544, 124 frames, 6 steps with the Pika H3 Flex
+   LoRA, `lcm` and the 6-step sigmas of the official Pika H3 Flex template).
 3. Use the result as the hand video of `lynnreal_hand_fast_full.json`, with your first frame, your own caption and
    `LynnRealHandCamera` set to `static`.
 
@@ -65,7 +66,7 @@ Models for step 2 (in addition to the text encoder and video VAE above):
 | file | folder |
 |---|---|
 | [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | `models/diffusion_models` |
-| [minimax_h3_fl2v_turbo_4step_v1.1_768p_comfyui_bf16.safetensors](https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_4step_v1.1_768p_comfyui_bf16.safetensors) | `models/loras` |
+| [pika_h3_flex_fl2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors) | `models/loras` |
 
 Keep the motion inside what the body in the first frame can do (for a person in profile, keep both hands in front
 of the body); hands moved behind or across the body come out with broken arms.
@@ -78,7 +79,7 @@ ComfyUI 0.46.4, PyTorch 2.11.0+cu130, Python 3.12 (Windows portable), RTX 4090 2
 |---|---|---|
 | `lynnreal_hand_fast_1chunk` (17 frames, `kv_cache = gpu`, first run incl. loading the 40.4GB BF16 file) | 381 s | 18.5 GB |
 | `lynnreal_hand_fast_full` (124 frames, `kv_cache = cpu`, model already loaded) | 142 s | 18.4 GB |
-| `h3_hand_video_from_first_frame` (960x544, 124 frames, 4 steps, models already loaded) | 48 s | not measured |
+| `h3_hand_video_from_first_frame` (960x544, 124 frames, 6 steps, models already loaded) | 60 s | not measured |
 
 Outputs are not bit-identical across ComfyUI versions; small differences grow chunk by chunk because each chunk is
 generated from the previous ones.
@@ -97,7 +98,7 @@ any model weights, converted weights or example assets; download them from their
   from MiniMax (IV.1). A commercial product or service using it must display "MiniMax H3" on its user interface (IV.2).
 - Powered by MiniMax H3.
 - The converted weight file written by the convert node inherits the license of the weights: local use only, do not redistribute it.
-- `h3_hand_video_from_first_frame.json` uses MiniMax H3 and the lightx2v turbo LoRA (a derivative of MiniMax H3); the
+- `h3_hand_video_from_first_frame.json` uses MiniMax H3 and the Pika H3 Flex LoRA (a derivative of MiniMax H3); the
   same agreement and territory apply to them and to the hand videos they produce.
 
 ## Files
