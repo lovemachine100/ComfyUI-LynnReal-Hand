@@ -1,0 +1,1068 @@
+{
+ "revision": 0,
+ "last_node_id": 14,
+ "last_link_id": 14,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CLIPLoader",
+   "pos": [
+    28,
+    86
+   ],
+   "size": [
+    420,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip名",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "タイプ",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "デバイス",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "title": "Load text encoder (Qwen3-VL 32B nvfp4)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.2",
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "VAELoader",
+   "pos": [
+    28,
+    280
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "title": "Load MiniMax H3 video VAE",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.2",
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_int8_convrot.safetensors"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "LoadImage",
+   "pos": [
+    574,
+    86
+   ],
+   "size": [
+    340,
+    420
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "画像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "アップロードするファイルを選択",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "画像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    },
+    {
+     "localized_name": "マスク",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "First frame image (example_inputs)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.2",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "lynnreal_hand_side_first_frame.png",
+    "image"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "LoadVideo",
+   "pos": [
+    994,
+    86
+   ],
+   "size": [
+    340,
+    420
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ファイル",
+     "name": "file",
+     "type": "COMBO",
+     "widget": {
+      "name": "file"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "アップロードするファイルを選択",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "ビデオ",
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "title": "Hand video (example_inputs)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.2",
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "lynnreal_hand_side_hand.mp4",
+    "image"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "GetVideoComponents",
+   "pos": [
+    994,
+    570
+   ],
+   "size": [
+    320,
+    106
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ビデオ",
+     "name": "video",
+     "type": "VIDEO",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "画像",
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      5
+     ]
+    },
+    {
+     "localized_name": "オーディオ",
+     "name": "audio",
+     "type": "AUDIO",
+     "links": null
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "links": null
+    },
+    {
+     "localized_name": "bit_depth",
+     "name": "bit_depth",
+     "type": "COMBO",
+     "links": null
+    },
+    {
+     "localized_name": "color_space",
+     "name": "color_space",
+     "type": "COMBO",
+     "links": null
+    }
+   ],
+   "title": "Get hand frames",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.2",
+    "Node name for S&R": "GetVideoComponents"
+   }
+  },
+  {
+   "id": 6,
+   "type": "LynnRealHandAuxLoader",
+   "pos": [
+    28,
+    588
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "weights_dir",
+     "name": "weights_dir",
+     "type": "STRING",
+     "widget": {
+      "name": "weights_dir"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "hand_encoder",
+     "name": "hand_encoder",
+     "type": "LYNNREAL_HAND_ENCODER",
+     "links": [
+      6
+     ]
+    },
+    {
+     "localized_name": "decoder",
+     "name": "decoder",
+     "type": "LYNNREAL_HAND_DECODER",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "title": "Load hand encoder / decoder",
+   "properties": {
+    "Node name for S&R": "LynnRealHandAuxLoader"
+   },
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 7,
+   "type": "LynnRealHandLoader",
+   "pos": [
+    28,
+    434
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_name",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "LYNNREAL_HAND_MODEL",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "title": "Load LynnReal Hand Fast (bf16)",
+   "properties": {
+    "Node name for S&R": "LynnRealHandLoader"
+   },
+   "widgets_values": [
+    "lynnreal_hand_fast_bf16.safetensors"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "LynnRealHandConditioning",
+   "pos": [
+    1460,
+    86
+   ],
+   "size": [
+    560,
+    330
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 3
+    },
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "localized_name": "caption",
+     "name": "caption",
+     "type": "STRING",
+     "widget": {
+      "name": "caption"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "cond",
+     "name": "cond",
+     "type": "LYNNREAL_HAND_COND",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "title": "Conditioning (caption + first frame)",
+   "properties": {
+    "Node name for S&R": "LynnRealHandConditioning"
+   },
+   "widgets_values": [
+    "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\nintegrated_multimodal_description: [Shot 1] <Picture 1> shows a static eye-level side view of an anime girl seen from her left side in profile, facing the right edge of the frame, with long black twin tails tied with black ribbons, straight bangs and bright blue eyes, wearing a black short-sleeve collared shirt with a black bow, smiling with her mouth open, in a bright softly blurred room with daylight from a window on the left. At 0.00 seconds, she holds both hands up in front of her chest, her left hand nearer to the camera and slightly lower, her right hand farther and slightly higher, palms open, as if about to clap. In the later frames, she brings her hands together and claps, then separates her hands, opens her fingers wide and waves both hands happily in front of her, while keeping her profile pose and smiling.\noverall_soundscape: N/A\nnon_diegetic_music: N/A"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "LynnRealHandEncode",
+   "pos": [
+    1460,
+    480
+   ],
+   "size": [
+    320,
+    46
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "hand_video",
+     "name": "hand_video",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "localized_name": "hand_encoder",
+     "name": "hand_encoder",
+     "type": "LYNNREAL_HAND_ENCODER",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "hand_latents",
+     "name": "hand_latents",
+     "type": "LYNNREAL_HAND_LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "Encode hand video",
+   "properties": {
+    "Node name for S&R": "LynnRealHandEncode"
+   }
+  },
+  {
+   "id": 10,
+   "type": "LynnRealHandCamera",
+   "pos": [
+    574,
+    570
+   ],
+   "size": [
+    380,
+    140
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mode",
+     "name": "mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "camera_npz",
+     "name": "camera_npz",
+     "type": "STRING",
+     "widget": {
+      "name": "camera_npz"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "frames",
+     "name": "frames",
+     "type": "INT",
+     "widget": {
+      "name": "frames"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "camera",
+     "name": "camera",
+     "type": "LYNNREAL_HAND_CAMERA",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "Camera (static, 124 frames)",
+   "properties": {
+    "Node name for S&R": "LynnRealHandCamera"
+   },
+   "widgets_values": [
+    "static",
+    "",
+    124
+   ]
+  },
+  {
+   "id": 11,
+   "type": "LynnRealHandFastSampler",
+   "pos": [
+    2146,
+    86
+   ],
+   "size": [
+    380,
+    230
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "LYNNREAL_HAND_MODEL",
+     "link": 7
+    },
+    {
+     "localized_name": "cond",
+     "name": "cond",
+     "type": "LYNNREAL_HAND_COND",
+     "link": 8
+    },
+    {
+     "localized_name": "hand_latents",
+     "name": "hand_latents",
+     "type": "LYNNREAL_HAND_LATENT",
+     "link": 9
+    },
+    {
+     "localized_name": "camera",
+     "name": "camera",
+     "type": "LYNNREAL_HAND_CAMERA",
+     "link": 10
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "max_chunks",
+     "name": "max_chunks",
+     "type": "INT",
+     "widget": {
+      "name": "max_chunks"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "kv_cache",
+     "name": "kv_cache",
+     "type": "COMBO",
+     "widget": {
+      "name": "kv_cache"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "prefetch_blocks",
+     "name": "prefetch_blocks",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "prefetch_blocks"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "Fast sampler (all 124 frames, kv_cache cpu)",
+   "properties": {
+    "Node name for S&R": "LynnRealHandFastSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    0,
+    "cpu",
+    false
+   ]
+  },
+  {
+   "id": 12,
+   "type": "LynnRealHandDecode",
+   "pos": [
+    2652,
+    86
+   ],
+   "size": [
+    320,
+    46
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "link": 11
+    },
+    {
+     "localized_name": "decoder",
+     "name": "decoder",
+     "type": "LYNNREAL_HAND_DECODER",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "frames",
+     "name": "frames",
+     "type": "IMAGE",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "title": "Decode",
+   "properties": {
+    "Node name for S&R": "LynnRealHandDecode"
+   }
+  },
+  {
+   "id": 13,
+   "type": "CreateVideo",
+   "pos": [
+    2652,
+    196
+   ],
+   "size": [
+    320,
+    174
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "画像",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "localized_name": "オーディオ",
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bit_depth",
+     "name": "bit_depth",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "bit_depth"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "color_space",
+     "name": "color_space",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "color_space"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "クロマサブサンプリング",
+     "name": "chroma_subsampling",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "chroma_subsampling"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "codec",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "ビデオ",
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "title": "Create video 24fps",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.2",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    24,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 14,
+   "type": "SaveVideo",
+   "pos": [
+    2652,
+    434
+   ],
+   "size": [
+    340,
+    360
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ビデオ",
+     "name": "video",
+     "type": "VIDEO",
+     "link": 14
+    },
+    {
+     "localized_name": "ファイル名プレフィックス",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "フォーマット",
+     "name": "format",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "コーデック",
+     "name": "format.codec",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format.codec"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "コーデック",
+     "name": "codec",
+     "shape": 7,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "title": "Save video",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.2",
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "lynnreal_hand/side_full",
+    "auto",
+    "auto",
+    "auto"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   0,
+   5,
+   0,
+   "VIDEO"
+  ],
+  [
+   2,
+   1,
+   0,
+   8,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   2,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   4,
+   3,
+   0,
+   8,
+   2,
+   "IMAGE"
+  ],
+  [
+   5,
+   5,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   6,
+   6,
+   0,
+   9,
+   1,
+   "LYNNREAL_HAND_ENCODER"
+  ],
+  [
+   7,
+   7,
+   0,
+   11,
+   0,
+   "LYNNREAL_HAND_MODEL"
+  ],
+  [
+   8,
+   8,
+   0,
+   11,
+   1,
+   "LYNNREAL_HAND_COND"
+  ],
+  [
+   9,
+   9,
+   0,
+   11,
+   2,
+   "LYNNREAL_HAND_LATENT"
+  ],
+  [
+   10,
+   10,
+   0,
+   11,
+   3,
+   "LYNNREAL_HAND_CAMERA"
+  ],
+  [
+   11,
+   11,
+   0,
+   12,
+   0,
+   "LATENT"
+  ],
+  [
+   12,
+   6,
+   1,
+   12,
+   1,
+   "LYNNREAL_HAND_DECODER"
+  ],
+  [
+   13,
+   12,
+   0,
+   13,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   13,
+   0,
+   14,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 6,
+   "title": "1. Models",
+   "bounding": [
+    0,
+    0,
+    476,
+    706
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "2. Inputs: first frame / hand video / camera",
+   "bounding": [
+    546,
+    0,
+    816,
+    738
+   ],
+   "color": "#8a6d3b",
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "3. Conditioning + hand latents",
+   "bounding": [
+    1432,
+    0,
+    616,
+    554
+   ],
+   "color": "#a1309b",
+   "flags": {}
+  },
+  {
+   "id": 9,
+   "title": "4. Sampling",
+   "bounding": [
+    2118,
+    0,
+    436,
+    344
+   ],
+   "color": "#5b8c5a",
+   "flags": {}
+  },
+  {
+   "id": 10,
+   "title": "5. Decode + save",
+   "bounding": [
+    2624,
+    0,
+    396,
+    822
+   ],
+   "color": "#7a5c99",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.8079470072361019,
+   "offset": [
+    111.3934443644765,
+    159.58196807390019
+   ]
+  }
+ },
+ "version": 0.4
+}

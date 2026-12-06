@@ -1,148 +1,148 @@
 {
-  "1": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
-      "type": "minimax",
-      "device": "default"
-    }
-  },
-  "2": {
-    "class_type": "VAELoader",
-    "inputs": {
-      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
-    }
-  },
-  "3": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "lynnreal_hand_ex01_image.png"
-    }
-  },
-  "4": {
-    "class_type": "LoadVideo",
-    "inputs": {
-      "file": "lynnreal_hand_ex01_hand.mp4"
-    }
-  },
-  "5": {
-    "class_type": "GetVideoComponents",
-    "inputs": {
-      "video": [
-        "4",
-        0
-      ]
-    }
-  },
-  "6": {
-    "class_type": "LynnRealHandAuxLoader",
-    "inputs": {
-      "weights_dir": ""
-    }
-  },
-  "7": {
-    "class_type": "LynnRealHandLoader",
-    "inputs": {
-      "model_name": "lynnreal_hand_fast_bf16.safetensors"
-    }
-  },
-  "8": {
-    "class_type": "LynnRealHandConditioning",
-    "inputs": {
-      "clip": [
-        "1",
-        0
-      ],
-      "vae": [
-        "2",
-        0
-      ],
-      "image": [
-        "3",
-        0
-      ],
-      "caption": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\nintegrated_multimodal_description: [Shot 1] <Picture 1> shows an egocentric overhead view of a white square panel fastened with round metal bolts at its corners, lying on a dark speckled floor mat, with a light wooden box that has a small label on its front face and a pale patch on its top surface sitting at the center of the panel, and the person's black-socked feet and gray-clad legs visible at the bottom edge. At 0.00 seconds, the left hand, coming from a blue sleeve at the lower left, holds an orange squeeze bottle with an open green flip-top cap in the air above the wooden box, while the right hand is open with fingers spread at the lower right, touching nothing. In the later frames, both hands first hold the bottle upright above the box; then the right hand alone holds the bottle tilted up and away from the box while the left hand opens beside the box; then the right hand places the bottle upright onto the top of the box while the left hand touches the near corner of the box; then the left hand holds the bottle standing on the box while the right hand touches the right side of the box; and finally the left hand lifts the bottle off the box and tilts it horizontally above the box while the right hand is open beside it.\noverall_soundscape: N/A\nnon_diegetic_music: N/A"
-    }
-  },
-  "9": {
-    "class_type": "LynnRealHandEncode",
-    "inputs": {
-      "hand_video": [
-        "5",
-        0
-      ],
-      "hand_encoder": [
-        "6",
-        0
-      ]
-    }
-  },
-  "10": {
-    "class_type": "LynnRealHandCamera",
-    "inputs": {
-      "mode": "npz",
-      "camera_npz": "lynnreal_hand_ex01_camera.npz",
-      "frames": 124
-    }
-  },
-  "11": {
-    "class_type": "LynnRealHandFastSampler",
-    "inputs": {
-      "model": [
-        "7",
-        0
-      ],
-      "cond": [
-        "8",
-        0
-      ],
-      "hand_latents": [
-        "9",
-        0
-      ],
-      "camera": [
-        "10",
-        0
-      ],
-      "seed": 42,
-      "max_chunks": 1,
-      "kv_cache": "gpu",
-      "prefetch_blocks": false
-    }
-  },
-  "12": {
-    "class_type": "LynnRealHandDecode",
-    "inputs": {
-      "latent": [
-        "11",
-        0
-      ],
-      "decoder": [
-        "6",
-        1
-      ]
-    }
-  },
-  "13": {
-    "class_type": "CreateVideo",
-    "inputs": {
-      "images": [
-        "12",
-        0
-      ],
-      "fps": 24.0
-    }
-  },
-  "14": {
-    "class_type": "SaveVideo",
-    "inputs": {
-      "video": [
-        "13",
-        0
-      ],
-      "filename_prefix": "lynnreal_hand/ex01_1chunk",
-      "format": "auto",
-      "codec": "auto"
-    }
+ "1": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
   }
+ },
+ "2": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+  }
+ },
+ "3": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "lynnreal_hand_ex01_image.png"
+  }
+ },
+ "4": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": "lynnreal_hand_ex01_hand.mp4"
+  }
+ },
+ "5": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "4",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "LynnRealHandAuxLoader",
+  "inputs": {
+   "weights_dir": ""
+  }
+ },
+ "7": {
+  "class_type": "LynnRealHandLoader",
+  "inputs": {
+   "model_name": "lynnreal_hand_fast_bf16.safetensors"
+  }
+ },
+ "8": {
+  "class_type": "LynnRealHandConditioning",
+  "inputs": {
+   "clip": [
+    "1",
+    0
+   ],
+   "vae": [
+    "2",
+    0
+   ],
+   "image": [
+    "3",
+    0
+   ],
+   "caption": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\nintegrated_multimodal_description: [Shot 1] <Picture 1> shows an egocentric overhead view of a white square panel fastened with round metal bolts at its corners, lying on a dark speckled floor mat, with a light wooden box that has a small label on its front face and a pale patch on its top surface sitting at the center of the panel, and the person's black-socked feet and gray-clad legs visible at the bottom edge. At 0.00 seconds, the left hand, coming from a blue sleeve at the lower left, holds an orange squeeze bottle with an open green flip-top cap in the air above the wooden box, while the right hand is open with fingers spread at the lower right, touching nothing. In the later frames, both hands first hold the bottle upright above the box; then the right hand alone holds the bottle tilted up and away from the box while the left hand opens beside the box; then the right hand places the bottle upright onto the top of the box while the left hand touches the near corner of the box; then the left hand holds the bottle standing on the box while the right hand touches the right side of the box; and finally the left hand lifts the bottle off the box and tilts it horizontally above the box while the right hand is open beside it.\noverall_soundscape: N/A\nnon_diegetic_music: N/A"
+  }
+ },
+ "9": {
+  "class_type": "LynnRealHandEncode",
+  "inputs": {
+   "hand_video": [
+    "5",
+    0
+   ],
+   "hand_encoder": [
+    "6",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "LynnRealHandCamera",
+  "inputs": {
+   "mode": "npz",
+   "camera_npz": "lynnreal_hand_ex01_camera.npz",
+   "frames": 124
+  }
+ },
+ "11": {
+  "class_type": "LynnRealHandFastSampler",
+  "inputs": {
+   "model": [
+    "7",
+    0
+   ],
+   "cond": [
+    "8",
+    0
+   ],
+   "hand_latents": [
+    "9",
+    0
+   ],
+   "camera": [
+    "10",
+    0
+   ],
+   "seed": 42,
+   "max_chunks": 1,
+   "kv_cache": "gpu",
+   "prefetch_blocks": false
+  }
+ },
+ "12": {
+  "class_type": "LynnRealHandDecode",
+  "inputs": {
+   "latent": [
+    "11",
+    0
+   ],
+   "decoder": [
+    "6",
+    1
+   ]
+  }
+ },
+ "13": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "12",
+    0
+   ],
+   "fps": 24.0
+  }
+ },
+ "14": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "13",
+    0
+   ],
+   "filename_prefix": "lynnreal_hand/ex01_1chunk",
+   "format": "auto",
+   "codec": "auto"
+  }
+ }
 }

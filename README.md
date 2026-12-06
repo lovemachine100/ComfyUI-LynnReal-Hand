@@ -26,8 +26,13 @@ safetensors, numpy only). Upstream: https://github.com/LynnReal-AI/LynnReal
    node) and queue it. It writes
    `models/diffusion_models/lynnreal_hand_fast_bf16.safetensors` (file operation, no GPU, progress bar; skipped if the
    file already exists). Afterwards `transformer/` can be deleted. Press `R` so the loader list shows the new file.
-4. Also needed (separate downloads): text encoder `qwen3vl_32b_minimax_h3_nvfp4_awq` (CLIPLoader type `minimax`) and VAE
-   `minimax_h3_video_vae_fp16`.
+4. Also needed (separate downloads): text encoder
+   [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors)
+   (`models/text_encoders`, CLIPLoader type `minimax`) and video VAE
+   [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/main/minimax_h3_video_vae_int8_convrot.safetensors)
+   (`models/vae`, 3.17 GB, from **Kijai/MiniMax-H3-experimental**; Comfy-Org/MiniMax-H3 has a different file with the
+   same name, 2.81 GB, which was not tested here). The fp16 VAE `minimax_h3_video_vae_fp16` also works; select it in
+   the VAE loader.
 
 ## Nodes (category `LynnReal-Hand`)
 
@@ -47,18 +52,21 @@ Start ComfyUI with `--reserve-vram 9.0` (the K/V history lives on the GPU unless
 
 - `lynnreal_hand_fast_1chunk.json`: first chunk only (17 frames, `max_chunks = 1`) to check the setup quickly.
 - `lynnreal_hand_fast_full.json`: all chunks (124 frames for the example), `kv_cache = cpu`.
+- `lynnreal_hand_fast_full_side.json`: the same with the files in `example_inputs/` (our own character in profile and
+  a hand video made with `h3_hand_video_from_first_frame.json`), a matching caption and a static camera. Copy
+  `example_inputs/lynnreal_hand_side_first_frame.png` and `example_inputs/lynnreal_hand_side_hand.mp4` to the ComfyUI
+  `input` folder; it runs without the official example files.
 
-They expect the first frame, the hand video and the camera file of the official example 01 in the ComfyUI `input`
+The first two expect the first frame, the hand video and the camera file of the official example 01 in the ComfyUI `input`
 folder as `lynnreal_hand_ex01_image.png`, `lynnreal_hand_ex01_hand.mp4` and `lynnreal_hand_ex01_camera.npz`
 (not included here). They are `examples/01/image.png`, `examples/01/hand.mp4` and `examples/01/camera.npz` of
 https://github.com/LynnReal-AI/LynnReal; copy them under the names above. The caption in the workflows is the prompt of
 that example.
 
-![lynnreal_hand_fast_full.json](docs/images/workflow_lynnreal_hand_fast_full.png)
+![lynnreal_hand_fast_full_side.json](docs/images/workflow_lynnreal_hand_fast_full.png)
 
-`lynnreal_hand_fast_full.json`. In this capture the first frame and the hand video were replaced with our own (a
-character in profile and a hand video made with `h3_hand_video_from_first_frame.json`); the caption and camera are
-still those of example 01.
+`lynnreal_hand_fast_full_side.json` (`lynnreal_hand_fast_full.json` is the same graph with the example 01 files, its
+caption and `mode = npz`).
 
 - `h3_hand_video_from_first_frame.json`: makes a hand video for your own first frame with MiniMax H3 (core nodes only,
   see below).
@@ -72,7 +80,8 @@ starts from the same hand positions. One way to get such a hand video without a 
    position and pose, the person's left hand solid blue and the right hand solid red, cut at the wrist (like
    `examples/01/hand.mp4` of the official repository). An image editing model can do this from your first frame;
    check the overlay with your first frame before using it.
-2. Put it in the ComfyUI `input` folder as `lynnreal_hand_my_hand_first_frame.png` and run
+2. Put it in the ComfyUI `input` folder as `lynnreal_hand_my_hand_first_frame.png` (the hand render used for
+   `example_inputs/lynnreal_hand_side_hand.mp4` is `example_inputs/lynnreal_hand_my_hand_first_frame.png`) and run
    `h3_hand_video_from_first_frame.json`. MiniMax H3 animates the coloured hands from that frame; the motion is
    described in the prompt of the `MiniMax H3 Image to Video` node (960x544, 124 frames, 6 steps with the Pika H3 Flex
    LoRA, `lcm` and the 6-step sigmas of the official Pika H3 Flex template). It also uses three core speed-up nodes:
@@ -104,6 +113,11 @@ ComfyUI 0.46.4, PyTorch 2.11.0+cu130, Python 3.12 (Windows portable), RTX 4090 2
 | `lynnreal_hand_fast_1chunk` (17 frames, `kv_cache = gpu`, first run incl. loading the 40.4GB BF16 file) | 381 s | 18.5 GB |
 | `lynnreal_hand_fast_full` (124 frames, `kv_cache = cpu`, model already loaded) | 142 s | 18.4 GB |
 | `h3_hand_video_from_first_frame` (960x544, 124 frames, 6 steps, speed-up nodes on, models already loaded) | 33 s | not measured |
+| `lynnreal_hand_fast_full_side` (124 frames, `kv_cache = cpu`, int8 video VAE, model file in the OS file cache) | 174 s | not measured |
+
+The two LynnReal-Hand rows of example 01 were measured with the fp16 video VAE. LynnReal-Hand uses the video VAE only
+to encode the first frame (the output is decoded by its own Ultra-Fast-VAE), and the int8 file keeps the encoder in
+fp32: with the same inputs and seed, the fp16 and int8 VAE gave identical frames.
 
 Outputs are not bit-identical across ComfyUI versions; small differences grow chunk by chunk because each chunk is
 generated from the previous ones.
@@ -111,7 +125,9 @@ generated from the previous ones.
 ## License
 This repository is distributed under the MiniMax H3 Community License Agreement (see LICENSE and NOTICE).
 It contains code derived from LynnReal-AI/LynnReal, which is licensed under the same agreement. It does not include
-any model weights, converted weights or example assets; download them from their owners and follow their terms.
+any model weights, converted weights or official example assets; download them from their owners and follow their
+terms. The files in `example_inputs/` are our own: the first frame and the hand render were made with an image
+generation model, and the hand video with MiniMax H3 (`h3_hand_video_from_first_frame.json`); metadata was removed.
 
 - Applicable Territory: worldwide except the European Union, the United Kingdom, the Republic of Korea and the
   United States of America. Do not use, reproduce, modify, distribute or display this repository or any Output
@@ -134,5 +150,6 @@ any model weights, converted weights or example assets; download them from their
 | `model.py` | `LynnRealHandModel` (H3 image-style stack, AdaLN tables, (t, r) time MLP mix) and the ModelPatcher loader |
 | `aux_models.py` | taeh3 hand encoder (ComfyUI's TAEHV) and the Ultra-Fast-VAE decoder port |
 | `nodes.py` | 8 nodes |
-| `example_workflows/` | the workflows above (weight conversion, LynnReal-Hand 1 chunk / full, hand video), UI and API format |
+| `example_workflows/` | the workflows above (weight conversion, LynnReal-Hand 1 chunk / full / full with `example_inputs`, hand video), UI and API format |
+| `example_inputs/` | first frame, hand render and hand video for `lynnreal_hand_fast_full_side.json` / `h3_hand_video_from_first_frame.json` |
 | `docs/images/` | screenshots used in this README (the character in the workflow capture is our own image, not from the official examples) |

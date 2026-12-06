@@ -1,0 +1,148 @@
+{
+ "1": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "2": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+  }
+ },
+ "3": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "lynnreal_hand_side_first_frame.png"
+  }
+ },
+ "4": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": "lynnreal_hand_side_hand.mp4"
+  }
+ },
+ "5": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "4",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "LynnRealHandAuxLoader",
+  "inputs": {
+   "weights_dir": ""
+  }
+ },
+ "7": {
+  "class_type": "LynnRealHandLoader",
+  "inputs": {
+   "model_name": "lynnreal_hand_fast_bf16.safetensors"
+  }
+ },
+ "8": {
+  "class_type": "LynnRealHandConditioning",
+  "inputs": {
+   "clip": [
+    "1",
+    0
+   ],
+   "vae": [
+    "2",
+    0
+   ],
+   "image": [
+    "3",
+    0
+   ],
+   "caption": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\nintegrated_multimodal_description: [Shot 1] <Picture 1> shows a static eye-level side view of an anime girl seen from her left side in profile, facing the right edge of the frame, with long black twin tails tied with black ribbons, straight bangs and bright blue eyes, wearing a black short-sleeve collared shirt with a black bow, smiling with her mouth open, in a bright softly blurred room with daylight from a window on the left. At 0.00 seconds, she holds both hands up in front of her chest, her left hand nearer to the camera and slightly lower, her right hand farther and slightly higher, palms open, as if about to clap. In the later frames, she brings her hands together and claps, then separates her hands, opens her fingers wide and waves both hands happily in front of her, while keeping her profile pose and smiling.\noverall_soundscape: N/A\nnon_diegetic_music: N/A"
+  }
+ },
+ "9": {
+  "class_type": "LynnRealHandEncode",
+  "inputs": {
+   "hand_video": [
+    "5",
+    0
+   ],
+   "hand_encoder": [
+    "6",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "LynnRealHandCamera",
+  "inputs": {
+   "mode": "static",
+   "camera_npz": "",
+   "frames": 124
+  }
+ },
+ "11": {
+  "class_type": "LynnRealHandFastSampler",
+  "inputs": {
+   "model": [
+    "7",
+    0
+   ],
+   "cond": [
+    "8",
+    0
+   ],
+   "hand_latents": [
+    "9",
+    0
+   ],
+   "camera": [
+    "10",
+    0
+   ],
+   "seed": 42,
+   "max_chunks": 0,
+   "kv_cache": "cpu",
+   "prefetch_blocks": false
+  }
+ },
+ "12": {
+  "class_type": "LynnRealHandDecode",
+  "inputs": {
+   "latent": [
+    "11",
+    0
+   ],
+   "decoder": [
+    "6",
+    1
+   ]
+  }
+ },
+ "13": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "12",
+    0
+   ],
+   "fps": 24.0
+  }
+ },
+ "14": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "13",
+    0
+   ],
+   "filename_prefix": "lynnreal_hand/side_full",
+   "format": "auto",
+   "codec": "auto"
+  }
+ }
+}
