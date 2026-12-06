@@ -26,13 +26,38 @@ safetensors, numpy only). Upstream: https://github.com/LynnReal-AI/LynnReal
    node) and queue it. It writes
    `models/diffusion_models/lynnreal_hand_fast_bf16.safetensors` (file operation, no GPU, progress bar; skipped if the
    file already exists). Afterwards `transformer/` can be deleted. Press `R` so the loader list shows the new file.
-4. Also needed (separate downloads): text encoder
-   [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors)
-   (`models/text_encoders`, CLIPLoader type `minimax`) and video VAE
-   [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/main/minimax_h3_video_vae_int8_convrot.safetensors)
-   (`models/vae`, 3.17 GB, from **Kijai/MiniMax-H3-experimental**; Comfy-Org/MiniMax-H3 has a different file with the
-   same name, 2.81 GB, which was not tested here). The fp16 VAE `minimax_h3_video_vae_fp16` also works; select it in
-   the VAE loader.
+4. Also needed: the text encoder and the video VAE in the table below.
+
+## Models
+
+All files the workflows use. Sizes are the download sizes.
+
+**LynnReal-Hand** (all workflows except the hand video)
+
+| file | size | put in | source |
+|---|---|---|---|
+| `transformer/` (`weights-00001` to `weights-00015.safetensors`, `adaln.safetensors`, `config.json`, `diffusion_pytorch_model.safetensors.index.json`) | 40.4 GB | `models/lynnreal_hand/LynnReal-Hand-Fast-preview/transformer/` | [shaohao011/LynnReal-Hand-Fast-preview](https://huggingface.co/shaohao011/LynnReal-Hand-Fast-preview/tree/main/transformer) |
+| `hand_encoder/` (`encoder.safetensors`, `config.json`, `provenance.json`) | 5.9 MB | `models/lynnreal_hand/LynnReal-Hand-Fast-preview/hand_encoder/` | [shaohao011/LynnReal-Hand-Fast-preview](https://huggingface.co/shaohao011/LynnReal-Hand-Fast-preview/tree/main/hand_encoder) |
+| `decoder/` (`weights.safetensors`, `config.json`, `SHA256SUMS.json`) | 723 MB | `models/lynnreal_hand/LynnReal-Hand-Fast-preview/decoder/` | [shaohao011/LynnReal-Hand-Fast-preview](https://huggingface.co/shaohao011/LynnReal-Hand-Fast-preview/tree/main/decoder) |
+| `lynnreal_hand_fast_bf16.safetensors` | 40.4 GB | `models/diffusion_models/` | made by the convert workflow from `transformer/` (not downloadable; do not redistribute it) |
+| [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | 15.7 GB | `models/text_encoders/` | Comfy-Org/MiniMax-H3 (CLIPLoader type `minimax`) |
+| [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/main/minimax_h3_video_vae_int8_convrot.safetensors) | 3.17 GB | `models/vae/` | **Kijai/MiniMax-H3-experimental** |
+
+Download the three Fast-preview folders with the command in step 2 (the Hugging Face repository also holds about
+3,500 benchmark files that are not needed). Comfy-Org/MiniMax-H3 has a different `minimax_h3_video_vae_int8_convrot`
+(2.81 GB) that was not tested here; use Kijai's. The fp16 VAE
+[minimax_h3_video_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors)
+(5.21 GB) also works; select it in the VAE loader.
+
+**Hand video** (`h3_hand_video_from_first_frame.json`, in addition to the text encoder and the video VAE above)
+
+| file | size | put in | source |
+|---|---|---|---|
+| [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | 21.0 GB | `models/diffusion_models/` | Comfy-Org/MiniMax-H3 |
+| [pika_h3_flex_fl2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors) | 1.96 GB | `models/loras/` | Comfy-Org/MiniMax-H3 |
+
+Follow the terms on each source page; the MiniMax H3 files and models derived from MiniMax H3 (LynnReal-Hand, the Pika
+H3 Flex LoRA) are under the MiniMax H3 Community License (see License below).
 
 ## Nodes (category `LynnReal-Hand`)
 
@@ -94,12 +119,7 @@ starts from the same hand positions. One way to get such a hand video without a 
 
 `h3_hand_video_from_first_frame.json`.
 
-Models for step 2 (in addition to the text encoder and video VAE above):
-
-| file | folder |
-|---|---|
-| [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | `models/diffusion_models` |
-| [pika_h3_flex_fl2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors) | `models/loras` |
+The models for this workflow are listed under [Models](#models).
 
 Keep the motion inside what the body in the first frame can do (for a person in profile, keep both hands in front
 of the body); hands moved behind or across the body come out with broken arms.
